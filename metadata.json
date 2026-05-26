@@ -1,0 +1,6 @@
+{
+  "name": "Rasin 7. Rodjendan",
+  "description": "Zabavna i jednostavna rodjendanska pozivnica u Minecraft stilu za Rasin sedmi rodjendan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

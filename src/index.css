@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-press-start: "Press Start 2P", monospace;
+  --font-vt: "VT323", monospace;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Custom Minecraft-style helpers and custom styles */
+body {
+  background-color: #1a1510;
+  color: #f4ebd0;
+  image-rendering: pixelated;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Minecraft dirt grid background */
+.bg-minecraft-dirt {
+  background-color: #2c1a12;
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Minecraft stone grid background */
+.bg-minecraft-stone {
+  background-color: #3f3f3f;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Minecraft-like beveled borders */
+.mc-border-dark {
+  border-style: solid;
+  border-width: 4px;
+  border-color: #373737 #8b8b8b #8b8b8b #373737;
+}
+
+.mc-border-light {
+  border-style: solid;
+  border-width: 4px;
+  border-color: #dbdbdb #5c5c5c #5c5c5c #dbdbdb;
+}
+
+/* Specific Minecraft Button styling */
+.mc-button {
+  background-color: #8b8b8b;
+  border-style: solid;
+  border-width: 4px;
+  border-color: #dbdbdb #373737 #373737 #dbdbdb;
+  color: #e0e0e0;
+  text-shadow: 2px 2px 0px #2a2a2a;
+}
+
+.mc-button:hover {
+  background-color: #9c9c9c;
+  border-color: #e3e3e3 #474747 #474747 #e3e3e3;
+  color: #ffffa0;
+}
+
+.mc-button:active {
+  background-color: #5c5c5c;
+  border-color: #373737 #dbdbdb #dbdbdb #373737;
+  color: #dddddd;
+  padding-top: calc(0.5rem + 2px);
+  padding-bottom: calc(0.5rem - 2px);
+}
+
+.mc-button-green {
+  background-color: #3c8527;
+  border-style: solid;
+  border-width: 4px;
+  border-color: #5ca83b #1e4a12 #1e4a12 #5ca83b;
+  color: #e0e0e0;
+  text-shadow: 2px 2px 0px #12280a;
+}
+
+.mc-button-green:hover {
+  background-color: #4a9e32;
+  border-color: #6cbf49 #245a16 #245a16 #6cbf49;
+  color: #ffffff;
+}
+
+.mc-button-green:active {
+  background-color: #2d651c;
+  border-color: #1e4a12 #5ca83b #5ca83b #1e4a12;
+}
+
+/* Floating animation for Splash text */
+@keyframes splash-bounce {
+  0%, 100% {
+    transform: scale(1) rotate(-15deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(-15deg);
+  }
+}
+
+.splash-text {
+  animation: splash-bounce 1s infinite alternate ease-in-out;
+}
+
+/* Hearts and Stars particle styles */
+@keyframes heart-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-80px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.heart-particle {
+  animation: heart-rise 1.2s forwards ease-out;
+}
+
+/* Minecraft-style pixelated block confetti custom mechanics */
+@keyframes pixel-confetti-particle {
+  0% {
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  40% {
+    /* Upwards and outwards blast phase */
+    transform: translate(var(--x-shoot), var(--y-shoot)) scale(1.1) rotate(60deg);
+    opacity: 1;
+  }
+  100% {
+    /* Gravity pull falling down and slowing down */
+    transform: translate(calc(var(--x-shoot) * 1.2), calc(var(--y-shoot) + 160px)) scale(0.5) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+.pixel-confetti {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(0,0,0,0.6); /* thick pixel outline */
+  box-shadow: inset -3px -3px 0px rgba(0,0,0,0.3); /* voxel shadowing */
+  animation: pixel-confetti-particle var(--fall-duration, 2.5s) cubic-bezier(0.1, 0.8, 0.25, 1) var(--fall-delay, 0s) forwards;
+  pointer-events: none;
+  z-index: 50;
+}
+
